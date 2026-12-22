@@ -1,0 +1,52 @@
+# 同じ低音と和音で、返事の位置だけを比べる。4/4、16分音符刻み。
+[project]
+bpm = 112
+order = ["call", "reply", "call", "return"]
+
+[tracks.Low]
+db = -10
+[tracks.Pulse]
+db = -13
+[tracks.Time]
+db = -21
+[tracks.Keys]
+db = -11
+
+[patterns.k]
+voice = "kick"
+step = 0.25
+notes = "x . . . . . x . x . . . . . . ."
+[patterns.h]
+voice = "hat"
+step = 0.25
+notes = ". . x . . . x . . . x . . . x ."
+[patterns.d]
+voice = "bass"
+step = 0.25
+notes = "D2 - - . . . A2 . D2 - - . . A2 . ."
+[patterns.a]
+voice = "bass"
+step = 0.25
+notes = "A1 - - . . . E2 . A1 - - . . A2 . ."
+[patterns.ask]
+voice = "keys"
+step = 0.25
+notes = ". . A4 C5 D5 - - . . . F4 - . . . ."
+[patterns.answer]
+voice = "keys"
+step = 0.25
+notes = ". . E5 D5 C#5 - - . . . G4 - . . . ."
+[patterns.again]
+voice = "keys"
+step = 0.25
+notes = ". . E5 D5 C#5 - - . . . G4 - . . . ."
+
+[sections.call]
+bars = 1
+parts = { Low = ["d"], Pulse = ["k"], Time = ["h"], Keys = ["ask"] }
+[sections.reply]
+bars = 1
+parts = { Low = ["a"], Pulse = ["k"], Time = ["h"], Keys = ["answer"] }
+[sections.return]
+bars = 1
+parts = { Low = ["a"], Pulse = ["k"], Time = ["h"], Keys = ["again"] }

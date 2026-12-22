@@ -1,0 +1,77 @@
+# 指のアタックと基音を別々に聴く。2小節目の7番は弦だけ。0始まりの16分位置。
+[project]
+bpm = 120
+order = ["loop"]
+
+[tracks.Sub]
+db = -10
+[tracks.Touch]
+db = -11
+effects = {low_db = -5, high_db = -3}
+[tracks.Pulse]
+db = -14
+
+[instruments.body]
+mode = "subtractive"
+oscillators = [{wave="sine",gain=0.8},{wave="triangle",gain=0.4},{wave="saw",gain=0.16}]
+attack = 0.005
+decay = 0.14
+sustain = 0.73
+release = 0.028
+cutoff = 280
+filter_env = {octaves=1.8,attack=0.003,decay=0.056,sustain=0.04,release=0.02}
+
+[instruments.pick]
+mode = "fm"
+fm_ratio = 2.0
+fm_index = 0.52
+fm_index_hard = 1.8
+attack = 0.001
+decay = 0.009
+sustain = 0.38
+release = 0.005
+cutoff = 2400
+
+[instruments.string]
+mode = "physical"
+exciter = {type="instrument",source="pick"}
+resonator = {type="pluck",position=0.31,feedback=0.969,tail_seconds=0.19}
+mix = 0.86
+
+[instruments.short]
+mode = "physical"
+exciter = {type="instrument",source="pick"}
+resonator = {type="pluck",position=0.16,feedback=0.915,tail_seconds=0.10}
+mix = 0.86
+
+[patterns.low]
+instrument = "body"
+step = 0.25
+notes = """
+D2@112 - - A2@82 . . A2@94 . . D2@102 - . . . A2@76 .
+A#1@112 - . F2@82 . . A#2@94 . A#1@106 - - . . F2@84 . .
+"""
+[patterns.attack]
+instrument = "string"
+step = 0.25
+notes = """
+D3@91 . . A3@61 . . A3@79 . . D3@84 . . . . A3@64 .
+A#2@92 . . F3@62 . . A#3@73 . A#2@88 . . . . F3@64 . .
+"""
+[patterns.muted]
+instrument = "short"
+step = 0.25
+notes = """
+. . . . . . . . D3@53 . . . . . . .
+. . . . . . . A#2@57 . . . . . . . .
+"""
+[patterns.drum]
+voice = "kick"
+step = 0.25
+notes = """
+x . . . . . x . x . . . x . . .
+x . . . x . . . x . . x . . . .
+"""
+[sections.loop]
+bars = 2
+parts = {Sub=["low"], Touch=["attack","muted"], Pulse=["drum"]}

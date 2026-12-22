@@ -8,6 +8,18 @@ AI エージェントに [Sourceform CLI](https://github.com/tmaeda11235/sourcef
 2. 曲専用の空フォルダーを作り、ファイル編集と PowerShell 実行ができるエージェントで開きます。既存曲を直すときは、譜面と参照素材を相対位置を保ってコピーします。
 3. [SKILL.md](skills/sourceform/SKILL.md) を開いて内容を確認し、全文と本体のフルパスを依頼文に添えます。外部サービスには共有できる素材だけを渡してください。
 
+### 作曲と音作りの練習
+
+理論や作例も使うときは `skills/sourceform` をフォルダーごと渡してください。本文だけを渡す場合は、必要な資料と練習譜も添えます。音声ファイルや外部モデルの取得は練習に不要です。
+
+| 試したいこと | エージェントに頼む例 |
+|---|---|
+| [反復と変奏](skills/sourceform/references/pop.md) | 「4小節の練習譜で、低音を固定して最後の返事だけ遅らせ、後半を聴き比べたい」 |
+| [音色とグルーヴ](skills/sourceform/references/production.md) | 「ベースの作例で、短い弦の打音の下に基音がある版とない版を作って」 |
+| [和声](skills/sourceform/references/harmony.md)と[即興](skills/sourceform/references/improvisation.md) | 「同じ4和音のまま、旋律の着地だけで終止感を変えたい」 |
+
+[制作スキルの参照表](skills/sourceform/SKILL.md#作曲の判断に迷ったら)から、対位法、ピアノの打ち込み、歌声なども選べます。各資料の設定値は練習例です。
+
 ### 繰り返し使うには
 
 Git を使う場合は、曲フォルダーの外で次を実行します。保存先の名前が既に使われていたら別の名前を選んでください。
@@ -38,10 +50,10 @@ Resolve-Path .\skills\sourceform\SKILL.md
 git status --short
 git rev-parse HEAD
 git fetch origin
-git diff HEAD origin/main -- skills/sourceform/SKILL.md
+git diff HEAD origin/main -- skills/sourceform/
 ```
 
-手元に変更がある場合は作業を残し、別フォルダーに取得します。変更がない場合は現在のコミット番号を控え、差分を確認してから `git merge --ff-only origin/main` で更新します。コピーや貼り付けで使っている場合は新しい内容を渡し直します。以前の版は `git show <控えたコミット番号>:skills/sourceform/SKILL.md` で確認できます。更新や登録解除の際も、曲フォルダーには手を加えません。
+手元に変更がある場合は作業を残し、別フォルダーに取得します。変更がない場合は現在のコミット番号を控え、差分を確認してから `git merge --ff-only origin/main` で更新します。コピーや貼り付けで使っている場合は新しい内容を渡し直します。以前の本文は `git show <控えたコミット番号>:skills/sourceform/SKILL.md` で確認できます。資料と作例も同じ版に戻す場合は、リポジトリ直下で `git archive --format=zip --output=previous-skill.zip <控えたコミット番号> skills/sourceform` を未使用の出力名で実行し、別フォルダーに展開してください。更新や登録解除の際も、曲フォルダーには手を加えません。
 
 ## ライセンス
 
